@@ -1,7 +1,7 @@
 name: ntech_camera_manager
-description: N-TECH Camera Manager - ONVIF discovery and RTSP viewer.
+description: N-TECH Camera Manager V3 - ONVIF discovery and multi-camera RTSP grid.
 publish_to: "none"
-version: 2.0.0+2
+version: 3.0.0+3
 environment:
   sdk: ">=3.3.0 <4.0.0"
 dependencies:
