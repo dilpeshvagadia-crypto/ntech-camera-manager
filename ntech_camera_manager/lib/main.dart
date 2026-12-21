@@ -29,7 +29,7 @@ class CameraDevice {
 }
 
 class OnvifDiscovery {
-  static const group = InternetAddress('239.255.255.250');
+  static final group = InternetAddress('239.255.255.250');
   static const port = 3702;
 
   Future<List<CameraDevice>> discover({Duration timeout = const Duration(seconds: 5)}) async {
