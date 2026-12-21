@@ -1,13 +1,16 @@
 name: ntech_camera_manager
-description: N-TECH Camera Manager - ONVIF CCTV discovery for Android and Windows.
+description: N-TECH Camera Manager - ONVIF discovery and RTSP viewer.
 publish_to: "none"
-version: 1.0.0+1
+version: 2.0.0+2
 environment:
   sdk: ">=3.3.0 <4.0.0"
 dependencies:
   flutter:
     sdk: flutter
   xml: ^6.5.0
+  media_kit: ^1.1.11
+  media_kit_video: ^1.2.5
+  media_kit_libs_video: ^1.0.5
 dev_dependencies:
   flutter_test:
     sdk: flutter
