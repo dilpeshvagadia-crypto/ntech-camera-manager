@@ -1,0 +1,62 @@
+name: Build N-TECH Camera Manager
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate native Android project files
+        shell: bash
+        run: |
+          rm -rf android
+          flutter create --platforms=android --org in.ntechit --project-name ntech_camera_manager .
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          s = s.replace("<application", '<uses-permission android:name="android.permission.INTERNET"/>\\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\\n    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>\\n    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>\\n    <application', 1)
+          p.write_text(s)
+          PY
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NTECH-Camera-Manager-Android-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+  windows:
+    name: Build Windows EXE
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate native Windows project files
+        shell: pwsh
+        run: |
+          if (Test-Path windows) { Remove-Item windows -Recurse -Force }
+          flutter config --enable-windows-desktop
+          flutter create --platforms=windows --org in.ntechit --project-name ntech_camera_manager .
+      - run: flutter pub get
+      - run: flutter build windows --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NTECH-Camera-Manager-Windows
+          path: build/windows/x64/runner/Release/**
+          if-no-files-found: error
