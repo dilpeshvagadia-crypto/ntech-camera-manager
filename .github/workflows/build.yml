@@ -1,29 +1,27 @@
-name: NTECH Android APK Build
-
+name: NTECH Android APK V2 Build
 on:
   workflow_dispatch:
   push:
     branches: [main]
-
 jobs:
-  build:
+  android:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-
-      - name: Build APK
+          cache: true
+      - name: Generate Android project
+        working-directory: ntech_camera_manager
+        run: flutter create --platforms=android --org in.ntechit .
+      - name: Build release APK
         working-directory: ntech_camera_manager
         run: |
-          flutter create --platforms=android .
           flutter pub get
           flutter build apk --release
-
       - uses: actions/upload-artifact@v4
         with:
-          name: NTECH-Camera-Manager-APK
+          name: NTECH-Camera-Manager-V2-APK
           path: ntech_camera_manager/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
